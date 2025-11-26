@@ -1,0 +1,17 @@
+0. cat ysyx-exam.tar.bz2 | openssl aes256 -d -k xvRmIDj8hRNRSfJe | tar xvjf -
+1. 修改activate.sh路径, source
+2. ysyx-workbench: git init
+3. rtt/bsp/am: make init
+4. npc: make clean
+5. am/scripts/platform/ysyxsoc.mk, run
+
+6. spike:
+	在repo/riscv/processor.cc:881插入: state.mstatus->write(0x00001800);
+    在difftest.cc:108修改:  /*default_isa=*/"rv32em_zicsr",
+                            /*default_priv=*/"M"
+    rm -rf build; rm -rf repo/build
+    make -s GUEST_ISA=riscv32 SHARE=1 ENGINE=interpreter
+7. nemu:
+	在src/isa/riscv32/system/intr.c:26插入: sr(MSTATUS) = 0x1800;
+
+8. 开启trace和difftest; wave rec

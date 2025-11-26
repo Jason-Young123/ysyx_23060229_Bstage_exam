@@ -1,0 +1,6 @@
+echo "1.在ysyx主目录下执行 git init"
+echo "2.在npc主目录下执行 make clean"
+echo "3.在rtt目录下执行make init"
+echo "4.及时修改am/scripts/platform/ysyxsoc.mk的run目标"
+echo "5.及时关闭npc的波形记录"
+echo "6.先后用 nemu和npc 运行 cpu-tests和am-tests"
